@@ -992,13 +992,11 @@ class Project:
                     {"nodes": _process_node_additions(node_add_df)}
                 )
             else:
-                add_link_dict.append(
-                    {
-                        "roadway_addition": {
-                            "nodes": _process_node_additions(node_add_df),
-                        },
-                    }
-                )
+                add_link_dict = {
+                    "roadway_addition": {
+                        "nodes": _process_node_additions(node_add_df),
+                    },
+                }
 
         # combine together
 
