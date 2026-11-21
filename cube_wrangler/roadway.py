@@ -912,11 +912,20 @@ def write_roadway_as_fixedwidth(  # noqa: PLR0917
     s += 'FILEO NETO = "complete_network.net" \n\n'
     s += f"ZONES = {zones} \n\n"
     # trim whitespace from string columns
-    for col in parameters.string_col:
-        if col in link_max_width_dict:
+    node_trim_columns = [col for col in parameters.string_col if col in node_max_width_dict]
+    if node_trim_columns:
+        s += "PHASE=NODEMERGE \n"
+        for col in node_trim_columns:
             s += f"{col} = LTRIM(TRIM({col})) \n"
-        if col in node_max_width_dict:
+        s += "ENDPHASE \n\n"
+
+    link_trim_columns = [col for col in parameters.string_col if col in link_max_width_dict]
+    if link_trim_columns:
+        s += "PHASE=LINKMERGE \n"
+        for col in link_trim_columns:
             s += f"{col} = LTRIM(TRIM({col})) \n"
+        s += "ENDPHASE \n\n"
+
     if "ROADWAY" in link_max_width_dict:
         s += "ROADWAY = LTRIM(TRIM(ROADWAY)) \n"
     if "NAME" in link_max_width_dict:
