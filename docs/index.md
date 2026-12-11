@@ -11,18 +11,31 @@ Cube Wrangler is a Python package that provides utilities for bridging [Network 
 
 ## Installation
 
-Cube Wrangler requires Python 3.10 or later.
+The latest code requires Python 3.10 or later and Git.
 
-### Using uv (recommended)
+### Latest code from GitHub (recommended)
+
+Using uv:
+
+```bash
+uv add "cube-wrangler @ git+https://github.com/network-wrangler/cube_wrangler.git@main"
+```
+
+Using pip:
+
+```bash
+pip install "cube-wrangler @ git+https://github.com/network-wrangler/cube_wrangler.git@main"
+```
+
+### Official PyPI release
+
+The PyPI release [![PyPI version](https://img.shields.io/pypi/v/cube-wrangler)](https://pypi.org/project/cube-wrangler/) could be behind the latest main and does not include the latest
+changes. To install it instead:
 
 ```bash
 uv add cube-wrangler
-```
-
-### Using pip
-
-```bash
-pip install cube-wrangler
+# Or:
+# pip install cube-wrangler
 ```
 
 ### Development install

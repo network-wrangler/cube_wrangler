@@ -14,15 +14,28 @@ Python 3.10+
 
 ## Installation
 
-```bash
-# Recommended
-uv add cube-wrangler
+### User installation from source
 
-# pip
-pip install cube-wrangler
+For the latest code on GitHub `main`, install with Git available:
+
+```bash
+# Recommended with uv
+uv add "cube-wrangler @ git+https://github.com/network-wrangler/cube_wrangler.git@main"
+
+# Or with pip
+pip install "cube-wrangler @ git+https://github.com/network-wrangler/cube_wrangler.git@main"
 ```
 
-### From source
+### User installation from official release
+
+For the official release on PyPI [![PyPI version](https://img.shields.io/pypi/v/cube-wrangler)](https://pypi.org/project/cube-wrangler/), which can be behind the latest code changes, use the following to install:
+
+```bash
+uv add cube-wrangler
+# Or: pip install cube-wrangler
+```
+
+### Developer installation from source
 
 ```bash
 git clone https://github.com/network-wrangler/cube_wrangler
