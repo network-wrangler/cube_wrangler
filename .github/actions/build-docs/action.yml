@@ -34,7 +34,6 @@ runs:
       shell: bash
 
     - name: Build and deploy docs
-      continue-on-error: true
       env:
         BRANCH_NAME: ${{ inputs.branch-name }}
       run: |
@@ -47,4 +46,9 @@ runs:
         BRANCH_NAME: ${{ inputs.branch-name }}
       run: |
         mike alias "$BRANCH_NAME" latest --update-aliases --push
+      shell: bash
+
+    - name: Set default docs version
+      if: inputs.branch-name == 'main'
+      run: mike set-default --push latest
       shell: bash
